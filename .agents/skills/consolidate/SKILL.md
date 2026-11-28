@@ -1,0 +1,44 @@
+---
+name: consolidate
+description: Reviews and cleans the channel's memory (playbook rules, lexicon, swipe file, scoreboard). It merges duplicates, resolves contradictions, promotes or retires rules by evidence, folds proven rules into the style guide, and reports what the system has learned so far. Use every ~5 videos, when the playbook feels long or contradictory, or when the user asks "what have you learned", "clean up the rules", "راجع القواعد", "شنو تعلمتي".
+---
+
+# Consolidate the brain
+
+A short, sharp rulebook writes better scripts than a long one. Be careful and conservative: propose every change, and apply only what the user approves.
+
+## Step 1: Read everything
+- Everything in `brain/`.
+- The `edits-log.md` and `results.md` of recent videos, to check the evidence.
+
+## Step 2: Audit the playbook
+For each rule, check:
+- **Clarity.** Is it concrete and testable? If it's vague, propose a rewrite.
+- **Status.** Count its evidence again against the thresholds at the top of `brain/playbook.md`. Is the status still right?
+- **Duplicates.** Does it overlap another rule? Merge them: keep the older ID and combine the evidence.
+- **Contradictions.** Does it contradict another rule?
+  - Resolve by evidence rank: user-rule > published results > edits > references.
+  - If the evidence is balanced, ask the user.
+  - Sometimes both rules are true in different situations. Then split them using *Applies to*.
+- **Stale ideas.** A `hypothesis` or `to-test` rule with no new evidence for 6+ videos: propose retiring it, unless the user still wants to test it.
+- **Proven rules.** Propose folding each into the relevant section of `brain/style-guide.md`. Then mark the rule "→ merged into style guide §X" and move it to *Retired*. This keeps the playbook small.
+
+Target: **≤ 40 active rules.**
+
+## Step 3: Audit the lexicon and the swipe file
+- **Lexicon:**
+  - Look for duplicates.
+  - Look for contradictions, such as a word that appears both in *Avoid* and in *Your expressions* or *Accepted terms*.
+  - Look for spelling-convention conflicts.
+- **Swipe file:** keep the best ~10 per section, preferring entries that have performance numbers.
+- **Lint check:** run `python3 tools/script_tools.py lint` on the most recent `final.md`. It should print the lexicon entry count and either a list of hits or "No issues found". This confirms the tables still parse.
+
+## Step 4: Learning report
+Show the user:
+1. **Trends** from `brain/scoreboard.md`, across videos: v1 edit rate, APV, retention at 0:30. Is each one improving?
+2. **The top 5 things the system knows for sure** (proven rules and user-rules).
+3. **What's being tested now,** plus 1–3 suggested experiments for the next videos.
+4. **The proposed changes from Steps 2–3,** as one numbered list.
+
+Apply only the approved changes. Offer to commit:
+`git add -A && git commit -m "consolidate: <summary>"`
