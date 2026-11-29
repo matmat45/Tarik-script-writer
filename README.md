@@ -21,6 +21,13 @@ The AI reads those files before every script and updates them after every piece 
    ```bash
    git clone https://github.com/matmat45/Tarik-script-writer.git
    ```
+   If you've never used git on this computer, tell it your name once. The AI saves your work with git, and git needs a name to save.
+   ```bash
+   git config --global user.name "Your Name"
+   ```
+   ```bash
+   git config --global user.email "you@example.com"
+   ```
 3. Open the CLI inside it:
    ```bash
    cd Tarik-script-writer && agy
@@ -90,7 +97,7 @@ It matches the drops in the graph to the exact sentences that were playing and l
 - **Your notes are optional but valuable:** why you like it (the analysis focuses there), and how it performed if you're not giving a link (an outlier counts as stronger evidence). See `references/README.md`.
 - **Darija creators** can also teach it natural Darija phrasing, which it saves as phrasing to try, not as your voice.
 
-The slash commands (`/write-script`, `/adapt-edits`, `/log-results`, `/study-reference`, `/consolidate`) exist as shortcuts, but you never need them. If you start a new skill mid-session, run `/skills reload`.
+The slash commands (`/write-script`, `/adapt-edits`, `/log-results`, `/study-reference`, `/consolidate`, `/update-studio`) exist as shortcuts, but you never need them. If you start a new skill mid-session, run `/skills reload`.
 
 ## How it learns, without learning the wrong things
 - **It applies lessons right away.** You never approve anything. Each round ends with a numbered **Learned** list; say **"undo 2"** to drop any item.
@@ -116,20 +123,47 @@ In `brain/channel.md` → *Workflow preferences* you can:
 - **turn off auto-learn**, so every lesson is proposed first
 - **turn off auto-commit**
 
+## Updating: your work is never touched
+When the studio gets improvements, say **"update yourself"** in the chat. The AI:
+1. saves any unsaved work
+2. makes a backup point
+3. pulls the new version and merges it properly (no overwriting)
+4. adapts your memory files if the new version needs it
+5. tells you what's new
+
+If something feels off afterwards, say **"undo the update"**.
+
+**Why it's safe:** the files are split into two kinds.
+- **The engine:** skills, tools, `AGENTS.md`, README, `brain/style-guide.md`. Updates replace these.
+- **Your files:** the rest of `brain/`, plus `videos/` and `references/`. Updates never touch these.
+  - When a new version needs your memory in a new shape, it ships an **upgrade note** (`upgrades/`). Your AI applies it to your files and keeps everything learned.
+
+So an update can't collide with your work. If it ever did, it stops, changes nothing, and tells you.
+
+**Two habits:**
+- **Don't edit engine files yourself.** Put your preferences in `brain/channel.md`, which overrides the engine, or ask for the change to be made in the studio itself.
+- **Back up:** say **"back up my work"** and it pushes to GitHub.
+  - If your GitHub repo is public, your scripts and memory will be public too.
+  - To keep them private: the repo's Settings → General → Danger Zone → Change visibility.
+
 ## What's where
 ```
-AGENTS.md              always-on rules for the AI (kept short on purpose)
-.agents/skills/        the five skills
+AGENTS.md              always-on rules for the AI (kept short on purpose)       [engine]
+MAINTAINING.md         rules for whoever improves the studio                    [engine]
+.agents/skills/        the six skills                                           [engine]
+tools/script_tools.py  stats · timeline · lint · diff · transcript · fetch · update   [engine]
+upgrades/              notes that adapt your memory to a new version            [engine]
 brain/
-  channel.md           audience, persona, pace, preferences (fills in as it learns)
-  style-guide.md       the base retention framework and the story modes
-  playbook.md          learned rules with evidence and status
-  lexicon.md           Darija word choices, spelling conventions, words to avoid
-  swipe-file.md        your best hooks, re-hooks and lines, with performance
-  scoreboard.md        every video's numbers, story mode and edit rate
-videos/<date-slug>/    one folder per video (see videos/README.md)
-references/            other creators' transcripts and analyses
-tools/script_tools.py  stats · timeline · lint · diff · transcript · fetch
+  style-guide.md       the base retention framework and the story modes         [engine]
+  house-style.md       your proven rules, graduated from the playbook           [yours]
+  channel.md           audience, persona, pace, preferences (fills in as it learns)  [yours]
+  playbook.md          learned rules with evidence and status                   [yours]
+  lexicon.md           Darija word choices, spelling conventions, words to avoid  [yours]
+  swipe-file.md        your best hooks, re-hooks and lines, with performance    [yours]
+  scoreboard.md        every video's numbers, story mode and edit rate          [yours]
+  upgrades-applied.md  which upgrade notes your memory has received             [yours]
+videos/<date-slug>/    one folder per video (see videos/README.md)              [yours]
+references/            other creators' videos, transcripts and analyses         [yours]
 ```
 
 ## Helper tools

@@ -2,9 +2,11 @@
 
 This is the starting craft for every script. It is general retention practice, not yet proven on *this* channel.
 
+**This file is part of the engine.** Updates improve it, so it's never edited locally. What proves itself on your channel goes to `house-style.md`.
+
 **Priority:**
-- Rules in `playbook.md` with status user-rule, proven or tested override this guide.
-- When `/consolidate` finds a rule proven, it gets folded in here.
+- `house-style.md` (your proven style) overrides this guide.
+- Rules in `playbook.md` with status user-rule, proven or tested override it too.
 - Your direct instructions override everything.
 
 ---

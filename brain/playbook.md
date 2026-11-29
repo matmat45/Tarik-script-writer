@@ -22,7 +22,7 @@ The AI applies lessons as it goes, without asking first.
 
 **These changes still need your OK:**
 - editing or deleting a `user-rule`
-- rewriting `style-guide.md`
+- rewriting `house-style.md`
 
 `/consolidate` asks before doing either.
 
@@ -36,7 +36,7 @@ If `channel.md` sets *Auto-learn: no*, every change is proposed first instead.
 | `tested` | Probably works | ≥ 2 independent signals agree: the same edit pattern in 2 different scripts, or 1 edit pattern plus 1 good result |
 | `hypothesis` | Worth applying | 1 signal: one edit pattern or one result |
 | `to-test` | An idea, not evidence | From a reference or a suggestion, not yet tried here |
-| `retired` | Doesn't work, or replaced | ≥ 2 signals against it, you rejected it, or it was merged into the style guide |
+| `retired` | Doesn't work, or replaced | ≥ 2 signals against it, you rejected it, or it graduated to `house-style.md` |
 
 - **Evidence against:** one signal against → note it. Two signals against → demote one level (`hypothesis` and `to-test` go straight to `retired`).
 - **Evidence ranks:** your published results > your edits > other creators.
@@ -69,7 +69,7 @@ Results follow the same logic: a retention drop counts against a rule only in th
 - **Rule quality:** each rule is one concrete, testable sentence.
   - Good: «Cut rhetorical questions that the very next sentence answers.»
   - Bad: «Make it more engaging.»
-- **Size:** keep ≤ 40 active rules. `/consolidate` merges, prunes, and folds proven rules into the style guide.
+- **Size:** keep ≤ 40 active rules. `/consolidate` merges, prunes, and graduates proven rules to `house-style.md`.
 
 ## Rule format
 ```
