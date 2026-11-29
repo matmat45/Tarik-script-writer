@@ -24,3 +24,7 @@ _(none yet)_
 
 ## Lines that sound like you
 _(none yet)_
+
+## Darija phrasing from references (to try)
+Natural spoken Darija from other Moroccan creators: transitions, re-hook phrases, ways of explaining. These are *their* words. A phrase becomes yours only if you keep it in your own edits.
+_(none yet)_

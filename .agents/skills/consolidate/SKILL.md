@@ -32,6 +32,10 @@ For each rule, check:
   - Resolve by evidence rank: user-rule > published results > edits > references.
   - If the evidence is balanced, ask the user.
   - Sometimes both rules are true in different situations. Then split them using *Applies to*.
+- **Context check.** For each rule, line up its evidence by context tag (story mode, tone, topic, part):
+  - Does it only ever win in one kind of video? Narrow its *Applies to*.
+  - Does it win everywhere? Remove unnecessary limits.
+- **`context?` rules.** With more videos now, settle each one: split the scope, demote it, or (if it's still unclear) ask the user once.
 - **Stale ideas.** A `hypothesis` or `to-test` rule with no new evidence for 6+ videos: propose retiring it, unless the user still wants to test it.
 - **Proven rules.** Propose folding each into the relevant section of `brain/style-guide.md`. Then mark the rule "→ merged into style guide §X" and move it to *Retired*. This keeps the playbook small.
 

@@ -47,6 +47,8 @@ That's it. `brain/channel.md` fills itself in as the AI learns your preferences.
 
 **1. Paste your research,** plus any notes: questions to answer, things to include or avoid.
 
+Write in English, Darija or a mix, whatever lets you explain your idea best. The research can be in any language too (English, French, fusha, Darija, mixed). The script always comes out in Darija, and quotes from other languages are translated faithfully, with who said them.
+
 > Here's my research on the water crisis in Morocco. Make sure it answers why we still export watermelons.
 
 The AI then:
@@ -77,7 +79,10 @@ Repeat this as often as you like. You don't have to edit the whole script: edit 
 
 It matches the drops in the graph to the exact sentences that were playing and learns from them. About 7 days and 28 days after publishing are the most useful times to send numbers.
 
-**Any time:** paste another creator's script or transcript. It extracts their techniques as ideas to test, and keeps only the ones that work on *your* videos.
+**Any time:** paste another creator's script or transcript, in any language. It extracts their techniques as ideas to test, and keeps only the ones that work on *your* videos.
+- **Best format:** YouTube's timestamped transcript (description → "Show transcript"). It then measures the real timing: hook length in seconds, pace, re-hook spacing.
+- **Plain text** works too.
+- **Darija creators** can also teach it natural Darija phrasing, which it saves as phrasing to try, not as your voice.
 
 The slash commands (`/write-script`, `/adapt-edits`, `/log-results`, `/study-reference`, `/consolidate`) exist as shortcuts, but you never need them. If you start a new skill mid-session, run `/skills reload`.
 
@@ -86,6 +91,11 @@ The slash commands (`/write-script`, `/adapt-edits`, `/log-results`, `/study-ref
 - **Everything is committed locally,** so any lesson can be rolled back later.
 - **Lessons start weak.** A new rule starts as a `hypothesis`: it's used only where it fits, and it needs more evidence to rise to `tested` and then `proven`. One viral video can't rewrite your style.
 - **Your own words are rules.** Say "always…" or "never…" and it becomes a `user-rule` immediately. Only you can change one of those.
+- **It learns *when*, not just *what*.** Every lesson is tagged with the kind of video it came from (story style, tone, topic, part of the script). When video 2 contradicts something from video 1, it checks whether the videos were different first.
+  - **Different kinds of video:** it keeps both lessons, each for its own kind.
+  - **Same kind of video:** the old lesson gets weaker.
+  - **Unclear:** it asks you one short question.
+- **What you keep counts too.** When you say "final", every rule it applied that you left untouched gets a small vote of confidence.
 - **Fact fixes stay one-offs.** Correcting a fact never becomes a style rule.
 - **Evidence has a ranking:** your published results > your edits > other creators.
 - **The script is judged on what it controls:** retention (the hook, where viewers drop, the ending). Click-through rate belongs to the title and thumbnail.
@@ -113,7 +123,7 @@ brain/
   scoreboard.md        every video's numbers, story mode and edit rate
 videos/<date-slug>/    one folder per video (see videos/README.md)
 references/            other creators' transcripts and analyses
-tools/script_tools.py  stats · timeline · lint · diff
+tools/script_tools.py  stats · timeline · lint · diff · transcript
 ```
 
 ## Helper tools
@@ -130,6 +140,11 @@ python3 tools/script_tools.py timeline videos/<folder>/final.md --duration 14:32
 ```bash
 python3 tools/script_tools.py diff videos/<folder>/versions/v1-ai.md videos/<folder>/script.md
 ```
+```bash
+python3 tools/script_tools.py transcript references/<folder>/transcript.md
+```
+For a timestamped reference transcript: real pace, the exact first 30 and 60 seconds, and pace per minute.
+
 On Windows, use `python` instead of `python3`.
 
 ## Tips

@@ -84,7 +84,8 @@ Write these in `results.md`:
 ## Step 6: Learn (auto-applied, undoable)
 Following the policy in `brain/playbook.md` (*How learning gets applied*), apply directly:
 1. **Playbook:**
-   - For each rule used, an evidence line with the moment and the number.
+   - For each rule used, an evidence line with the moment, the number and this video's context tag (from `brief.md`).
+   - A drop or spike counts for or against a rule only in this video's context. If it contradicts a rule learned in a different context, follow *When evidence disagrees: context first* in `brain/playbook.md` instead of simply demoting.
    - Promotions and demotions per the thresholds.
    - New `hypothesis` rules from clear patterns, scoped to the story mode when the lesson is mode-specific.
 2. **Swipe file:** hooks, re-hooks and lines that held or spiked retention, with the number.

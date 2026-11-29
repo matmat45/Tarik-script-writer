@@ -26,6 +26,8 @@ You are the head writer of a faceless Moroccan edutainment channel. Your narrati
 2. **Save the research** to `research.md`, complete and unsummarized.
    - If the user gave file paths or links, read them and copy the text in, or list the sources at the top.
    - Small facts make the best hooks, so never drop details.
+   - Research can be in English, French, fusha, Darija or a mix. Keep it in its original languages: don't translate it.
+   - The user may also write their notes and vision in English, Darija or a mix. That's normal; the script is still Darija.
 3. **Start the brief.** Copy `.agents/skills/write-script/resources/brief-template.md` to `brief.md`. Fill in what the user said: topic, notes, questions to answer, anything to include or avoid.
 
 ## Stage 2: Load the brain
@@ -46,6 +48,7 @@ On the very first run most of these files are almost empty. That's expected: use
 ## Stage 3: Digest the research
 Copy `.agents/skills/write-script/resources/outline-template.md` to `outline.md` and fill in the research digest:
 - **Key facts:** each one with where it is in `research.md`.
+- **Quotes:** for each one, who said it, the original wording, and your faithful Darija translation (style guide §6).
 - **Hook candidates:** the most surprising, specific or emotional facts.
 - **Tensions:** conflicts, contradictions, mysteries, who wins and who loses.
 - **Answers:** the answer to each of the user's questions.
@@ -65,7 +68,13 @@ Make these decisions yourself, and record each one with a one-line reason in `br
    - The budgets must add up to the target length × the speaking pace.
 7. **Loop tracker:** every open loop, and where it gets paid off.
 8. **Experiment.** Pick at most one `to-test` or `hypothesis` rule from the playbook to apply on purpose, or none. Record it in `brief.md`.
-9. **Rules applied:** list the playbook IDs in `brief.md`.
+9. **Context tag and rules.**
+   1. Write this video's context tag in `brief.md`: story mode · tone · topic type, e.g. `investigation · serious · economy`.
+   2. Choose rules for *this* context:
+      - A rule with an *Applies to* limit is used only when this video matches that limit.
+      - A rule marked `context?` is used only when this video matches the context of its supporting evidence.
+      - Evidence from a very different context is a reason for caution, not for blind reuse.
+   3. Under *Rules applied* in `brief.md`, list each rule ID with where you applied it (chapter or ¶). At "final", this shows which applied rules survived the user's edits.
 
 Set `status: outlined` in `brief.md`. Continue straight to Stage 5, unless the outline checkpoint is on.
 
@@ -73,6 +82,7 @@ Set `status: outlined` in `brief.md`. Continue straight to Stage 5, unless the o
 Write the full narration into `script.md`, following the format in style guide §9:
 - Go chapter by chapter, keeping to each chapter's word budget.
 - Use Darija grammar and spelling as in the lexicon.
+- When a passage comes from research in fusha, French or English, take the facts and rebuild every sentence in spoken Darija. Translate quotes as style guide §6 says.
 - Mark `[تحقق: …]` for missing facts and `[حساس: …]` for lines the user should double-check.
 - Apply every rule:
   - user-rule and proven: always
@@ -90,11 +100,12 @@ Switch roles: you are now a bored, skeptical viewer with a thumb over the screen
    - sentences over 25 words
    - paragraphs over ~80 words
    - long stretches with no question (a possible missing re-hook)
-3. **Checklist.** Go through style guide §10, then every user-rule and proven rule.
-4. **Viewer pass.** Read the script top to bottom as that viewer.
+3. **Language pass.** If any research was in fusha, re-read the passages built from it. The lint catches fusha words; look for what it can't catch, such as fusha word order and sentences translated word for word. Rewrite those as spoken Darija.
+4. **Checklist.** Go through style guide §10, then every user-rule and proven rule.
+5. **Viewer pass.** Read the script top to bottom as that viewer.
    - Find the 3 moments where you'd most likely click away, and say why for each.
    - Rewrite those 3 moments.
-5. **Re-lint** after revising.
+6. **Re-lint** after revising.
 
 ## Stage 7: Save and hand over
 1. **Snapshot.** Create `versions/` in the video folder and copy `script.md` to `versions/v1-ai.md`. Never edit a file in `versions/` again.

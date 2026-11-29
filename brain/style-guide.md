@@ -108,6 +108,9 @@ Adapt it to the mode.
   2. An MSA noun that Moroccans really use for technical ideas (الاقتصاد، التضخم).
   3. French or English only when strictly required. Write them in Arabic letters.
 - **No markers from other dialects** (Egyptian, Levantine, Gulf, Algerian, Tunisian).
+- **Research in any language, script in Darija only.** Research can be in English, French, fusha, Darija or a mix.
+  - Take the *facts* from it, never the sentences. Rebuild every sentence from scratch in spoken Darija.
+  - Fusha sources are the biggest risk: their connectors («وبالتالي»، «حيث أن»، «من خلال») and their word order slip into the script unnoticed. The lint catches the connectors; re-read the passages built from fusha research for the word order.
 - **Spell consistently**, following the conventions in `lexicon.md`.
 - **Register:** a smart, well-read Moroccan friend explaining something over coffee. Not TV-news formal, not street slang that dates or excludes.
 
@@ -123,6 +126,11 @@ Adapt it to the mode.
 - **Every factual claim comes from `research.md`.** No invented numbers, dates, quotes, names or anecdotes.
 - **If the story needs a fact the research doesn't have**, write `[تحقق: what's needed]` and keep going.
 - **Separate what's certain from what's claimed:** «حسب…»، «كيقولو بلي…».
+- **Quotes from other languages** (French, English, fusha…):
+  - Translate the quote into Darija, faithfully: same meaning, same strength, nothing added.
+  - Always say who said it, and when or where if the research has it: «كيقول فواحد التصريح ديالو فـ 2019…».
+  - Keep the original wording in `research.md` (or quote it in `outline.md`) so the user can check the translation.
+  - Keep a short original phrase only when its exact wording *is* the point, e.g. a famous slogan. Then translate it right after.
 - **The hook must be true.** A promise the video doesn't keep kills retention and trust.
 
 ## 7. Endings
