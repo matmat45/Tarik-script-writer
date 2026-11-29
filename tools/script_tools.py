@@ -19,6 +19,10 @@ Commands
            SRT, WebVTT (incl. YouTube auto-captions), or JSON (youtube-transcript-api, json3, Whisper):
            real speaking pace, the exact text of the first 30 and 60 seconds, and pace per minute.
            --clean prints the text without timestamps.
+  update   [--check] [--undo]
+           Safely updates the studio from GitHub: refuses to run over unsaved work, makes a
+           backup point, merges (never rebases or overwrites), backs out completely on a conflict,
+           and lists upgrade notes still to apply to the brain. --undo reverts the last update.
   fetch    URL [URL ...] [--limit N] [--lang xx] [--no-comments] [--no-baseline]
            Downloads YouTube references with yt-dlp (videos, or a channel/playlist: latest N).
            Per video it creates references/<creator>-<title>/ with transcript.md (metadata,
@@ -38,6 +42,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import time
 import unicodedata
 import urllib.request
 from pathlib import Path
@@ -633,6 +638,121 @@ def cmd_transcript(args):
 
 
 
+
+# ---------------------------------------------------------------- update (safe self-update from GitHub)
+
+# Files that belong to the engine: updates may change them, and they are never edited locally.
+# Everything else (brain memory, videos, references) belongs to the user and updates never touch it.
+ENGINE_PATHS = [".agents/", "tools/", "upgrades/", "AGENTS.md", "README.md", "MAINTAINING.md", ".gitignore",
+                "brain/style-guide.md", "videos/README.md", "references/README.md"]
+
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", cwd=REPO_ROOT)
+
+
+def is_engine(path):
+    return any(path == e or path.startswith(e) for e in ENGINE_PATHS)
+
+
+def pending_upgrades():
+    applied_file = REPO_ROOT / "brain" / "upgrades-applied.md"
+    applied = set(re.findall(r"\b(\d{4})\b", applied_file.read_text(encoding="utf-8"))) if applied_file.exists() else set()
+    notes = sorted((REPO_ROOT / "upgrades").glob("[0-9][0-9][0-9][0-9]-*.md"))
+    return [n for n in notes if n.name[:4] not in applied]
+
+
+def print_pending():
+    pend = pending_upgrades()
+    if pend:
+        print("\nUpgrade notes to apply to the brain (in this order):")
+        for n in pend:
+            print(f"- upgrades/{n.name}")
+    else:
+        print("\nNo upgrade notes pending.")
+
+
+def state_file():
+    gd = git("rev-parse", "--git-dir").stdout.strip()
+    return (REPO_ROOT / gd / "studio-last-update") if gd else None
+
+
+def update_undo():
+    sf = state_file()
+    if not sf or not sf.exists():
+        sys.exit("There's no update to undo.")
+    old, new, tag = sf.read_text().split()
+    head = git("rev-parse", "HEAD").stdout.strip()
+    if head != new:
+        sys.exit("New work was saved after the update, so undoing it would lose that work. Nothing changed.\n"
+                 f"The pre-update backup point is still there: {tag}")
+    if git("status", "--porcelain").stdout.strip():
+        sys.exit("There are unsaved changes. Save (commit) them first. Nothing changed.")
+    r = git("reset", "--hard", old)
+    if r.returncode:
+        sys.exit("Undo failed: " + r.stderr.strip())
+    sf.unlink()
+    print(f"Undone. The studio is back to how it was before the update ({tag}).")
+
+
+def cmd_update(args):
+    if git("rev-parse", "--is-inside-work-tree").returncode:
+        sys.exit("This folder isn't a git repository. Clone the studio with git to get updates.")
+    if args.undo:
+        return update_undo()
+    dirty = git("status", "--porcelain").stdout.strip()
+    if dirty and not args.check:
+        files = "\n".join("  " + l for l in dirty.splitlines()[:15])
+        sys.exit("There are unsaved changes, so nothing was updated. Save (commit) them first:\n" + files)
+    f = git("fetch", args.remote, args.branch)
+    if f.returncode:
+        sys.exit(f"Couldn't reach {args.remote}/{args.branch}: " + (f.stderr.strip().splitlines() or ["unknown error"])[-1])
+    incoming = git("rev-list", "--count", "HEAD..FETCH_HEAD").stdout.strip()
+    if not incoming or incoming == "0":
+        print("Already up to date.")
+        print_pending()
+        return
+    log = git("log", "--no-merges", "--format=- %s", "HEAD..FETCH_HEAD").stdout.strip()
+    changed = git("diff", "--name-only", "HEAD...FETCH_HEAD").stdout.split()
+    engine = [c for c in changed if is_engine(c)]
+    other = [c for c in changed if not is_engine(c)]
+    print(f"{incoming} new commit(s):\n{log}\n")
+    print(f"Engine files updated: {len(engine)}")
+    if other:
+        print("Also incoming, outside the engine (e.g. your own work pushed from another computer):")
+        print("\n".join("  " + c for c in other))
+    if args.check:
+        print("\n(--check: nothing was changed)")
+        return
+    if not git("config", "user.email").stdout.strip():
+        sys.exit("git doesn't know your name yet, so it can't record the update. Run once:\n"
+                 '  git config --global user.name "Your Name"\n  git config --global user.email "you@example.com"')
+    old = git("rev-parse", "HEAD").stdout.strip()
+    tag = f"backup/before-update-{time.strftime('%Y%m%d-%H%M%S')}-{old[:7]}"
+    made = git("tag", tag, old)
+    if made.returncode and git("rev-parse", "-q", "--verify", f"refs/tags/{tag}").stdout.strip() != old:
+        sys.exit("Couldn't create a backup point, so nothing was updated: " + made.stderr.strip())
+    m = git("merge", "--no-edit", "FETCH_HEAD")
+    if m.returncode:
+        conflicted = git("diff", "--name-only", "--diff-filter=U").stdout.split()
+        git("merge", "--abort")
+        git("tag", "-d", tag)  # nothing changed, so no backup point is needed
+        msg = "Update stopped: it would collide with your local changes. Nothing was changed."
+        if conflicted:
+            msg += "\nFiles that collided:\n" + "\n".join("  " + c for c in conflicted)
+        msg += "\nReport this to whoever maintains the studio; don't fix it by hand."
+        sys.exit(msg)
+    new = git("rev-parse", "HEAD").stdout.strip()
+    sf = state_file()
+    if sf:
+        sf.write_text(f"{old} {new} {tag}\n")
+    print(f"\nUpdated. Backup point before the update: {tag}  (undo with: update --undo)")
+    if any(c.startswith(".agents/") for c in engine):
+        print("Skills changed: run /skills reload (or start a new conversation) so the new versions load.")
+    print_pending()
+
+
 # ---------------------------------------------------------------- fetch (YouTube via yt-dlp)
 
 INFO_FIELDS = ["id", "title", "channel", "channel_id", "channel_url", "uploader", "upload_date",
@@ -934,6 +1054,13 @@ def main():
     f.add_argument("--out", default="references", help="where to create the folders (default: references)")
     f.add_argument("--force", action="store_true", help="fetch again even if the folder already exists")
     f.set_defaults(func=cmd_fetch)
+
+    u = sub.add_parser("update", help="safely update the studio from GitHub (backup, merge, upgrade notes)")
+    u.add_argument("--check", action="store_true", help="only show what would come in; change nothing")
+    u.add_argument("--undo", action="store_true", help="go back to how things were before the last update")
+    u.add_argument("--remote", default="origin")
+    u.add_argument("--branch", default="main")
+    u.set_defaults(func=cmd_update)
 
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):

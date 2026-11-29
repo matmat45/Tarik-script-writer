@@ -1,6 +1,6 @@
 ---
 name: consolidate
-description: Reviews and cleans the channel's memory (playbook rules, lexicon, swipe file, scoreboard). It merges duplicates, resolves contradictions, promotes or retires rules by evidence, folds proven rules into the style guide, and reports what the system has learned so far. Use every ~5 videos (the AI suggests it on its own), when the playbook feels long or contradictory, or when the user asks "what have you learned", "clean up the rules", "راجع القواعد", "شنو تعلمتي".
+description: Reviews and cleans the channel's memory (playbook rules, lexicon, swipe file, scoreboard). It merges duplicates, resolves contradictions, promotes or retires rules by evidence, graduates proven rules to house-style.md, and reports what the system has learned so far. Use every ~5 videos (the AI suggests it on its own), when the playbook feels long or contradictory, or when the user asks "what have you learned", "clean up the rules", "راجع القواعد", "شنو تعلمتي".
 ---
 
 # Consolidate the brain
@@ -15,7 +15,7 @@ A short, sharp rulebook writes better scripts than a long one.
 - fixing lexicon duplicates
 
 **Ask first, in one numbered list, only for the changes that matter:**
-- folding proven rules into `style-guide.md`
+- graduating proven rules to `brain/house-style.md`
 - editing or retiring a `user-rule`
 - contradictions where the evidence is balanced
 
@@ -37,7 +37,7 @@ For each rule, check:
   - Does it win everywhere? Remove unnecessary limits.
 - **`context?` rules.** With more videos now, settle each one: split the scope, demote it, or (if it's still unclear) ask the user once.
 - **Stale ideas.** A `hypothesis` or `to-test` rule with no new evidence for 6+ videos: propose retiring it, unless the user still wants to test it.
-- **Proven rules.** Propose folding each into the relevant section of `brain/style-guide.md`. Then mark the rule "→ merged into style guide §X" and move it to *Retired*. This keeps the playbook small.
+- **Proven rules.** Propose graduating each to `brain/house-style.md`: rewrite it there as a clear house rule, with its original ID and the videos that proved it. Then mark it "→ graduated to house-style" and move it to *Retired*. Never edit `brain/style-guide.md`: it belongs to the engine and is replaced by updates. This keeps the playbook small.
 
 Target: **≤ 40 active rules.**
 

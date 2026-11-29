@@ -33,9 +33,9 @@ You are the head writer of a faceless Moroccan edutainment channel. Your narrati
 ## Stage 2: Load the brain
 Read these in order:
 1. **`brain/channel.md`:** audience, persona, speaking pace, preferences, red lines, learned lines.
-2. **`brain/style-guide.md`:** the base craft, including the story modes in §2.
+2. **`brain/style-guide.md`:** the base craft, including the story modes in §2. Then **`brain/house-style.md`:** your proven rules, which override the base craft.
 3. **`brain/playbook.md`:** the learned rules.
-   - Priority: user-rule > proven > tested > style guide > hypothesis.
+   - Priority: user-rule > house style > proven > tested > style guide > hypothesis.
    - Note the IDs of the rules you will apply.
 4. **`brain/lexicon.md`:** word choices and spelling conventions.
 5. **`brain/swipe-file.md`:** proven hooks, re-hooks and lines. Use them as models; don't paste them.
