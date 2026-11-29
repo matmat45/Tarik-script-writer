@@ -80,8 +80,9 @@ Repeat this as often as you like. You don't have to edit the whole script: edit 
 It matches the drops in the graph to the exact sentences that were playing and learns from them. About 7 days and 28 days after publishing are the most useful times to send numbers.
 
 **Any time:** paste another creator's script or transcript, in any language. It extracts their techniques as ideas to test, and keeps only the ones that work on *your* videos.
-- **Best format:** YouTube's timestamped transcript (description → "Show transcript"). It then measures the real timing: hook length in seconds, pace, re-hook spacing.
+- **Best format:** anything with timestamps: YouTube's "Show transcript" text, `.srt`, `.vtt`, or JSON. It then measures the real timing: hook length in seconds, pace, re-hook spacing.
 - **Plain text** works too.
+- **Your notes are optional but valuable:** why you like it (the analysis focuses there), and how it performed (an outlier counts as stronger evidence). See `references/README.md`.
 - **Darija creators** can also teach it natural Darija phrasing, which it saves as phrasing to try, not as your voice.
 
 The slash commands (`/write-script`, `/adapt-edits`, `/log-results`, `/study-reference`, `/consolidate`) exist as shortcuts, but you never need them. If you start a new skill mid-session, run `/skills reload`.

@@ -15,7 +15,8 @@ Commands
            What changed between two versions of a script: paragraph- and word-level changes,
            edit rate, which untouched paragraphs come before/after the last edit, and [[notes]].
   transcript FILE [--duration MM:SS] [--clean]
-           Reads a timestamped transcript (e.g. YouTube "Show transcript", any language):
+           Reads a timestamped transcript in any language: YouTube "Show transcript" text,
+           SRT, WebVTT (incl. YouTube auto-captions), or JSON (youtube-transcript-api, json3, Whisper):
            real speaking pace, the exact text of the first 30 and 60 seconds, and pace per minute.
            --clean prints the text without timestamps.
 
@@ -25,6 +26,7 @@ On Windows use "python" instead of "python3".
 """
 
 import argparse
+import json
 import difflib
 import re
 import sys
@@ -508,9 +510,58 @@ TIMESTAMP_LINE = re.compile(r"^\s*[\[(]?(\d{1,2}:\d{2}(?::\d{2})?)[\])]?\s*[-–
 SPOKEN_DURATION = re.compile(r"^\s*\d+\s+(seconds?|minutes?|hours?)(\s*,\s*\d+\s+(seconds?|minutes?))*\s*$", re.I)
 
 
+CUE_TIME = re.compile(r"^\s*((?:\d{1,2}:)?\d{1,2}:\d{2}[,.]\d{1,3})\s*-->")
+TAG = re.compile(r"<[^>]+>")
+
+
+def parse_json_transcript(text):
+    """youtube-transcript-api list, YouTube json3 ("events"), or Whisper ("segments")."""
+    data = json.loads(text)
+    items = data.get("segments") if isinstance(data, dict) and "segments" in data else data
+    segments = []
+    if isinstance(items, list):
+        for it in items:
+            if isinstance(it, dict) and "text" in it and "start" in it:
+                segments.append({"t": float(it["start"]), "text": str(it["text"]).strip()})
+    elif isinstance(data, dict) and "events" in data:
+        for ev in data["events"]:
+            txt = "".join(s.get("utf8", "") for s in ev.get("segs", []) or []).strip()
+            if txt and "tStartMs" in ev:
+                segments.append({"t": ev["tStartMs"] / 1000, "text": txt})
+    if not segments:
+        sys.exit("Unrecognized JSON transcript. Supported: a list of {text, start} "
+                 "(youtube-transcript-api), YouTube json3 (events), Whisper (segments).")
+    return [s for s in segments if s["text"]]
+
+
+def parse_cue_transcript(text):
+    """SRT or WebVTT, including YouTube auto-captions (inline tags, rolling repeated lines)."""
+    segments, current, last_line = [], None, None
+    for line in text.splitlines():
+        m = CUE_TIME.match(line)
+        if m:
+            current = {"t": parse_time(m.group(1).replace(",", ".")), "text": ""}
+            segments.append(current)
+            continue
+        clean = TAG.sub("", line).strip()
+        if not clean or current is None or clean.isdigit():
+            continue
+        if clean == last_line:  # rolling captions repeat the previous line
+            continue
+        last_line = clean
+        current["text"] = (current["text"] + " " + clean).strip()
+    return [s for s in segments if s["text"]]
+
+
 def parse_transcript(path):
+    text = Path(path).read_text(encoding="utf-8-sig")
+    stripped = text.lstrip()
+    if stripped[:1] in "[{":
+        return parse_json_transcript(stripped)
+    if "-->" in text:
+        return parse_cue_transcript(text)
     segments, pending, current = [], None, None
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
+    for line in text.splitlines():
         if not line.strip() or SPOKEN_DURATION.match(line):
             continue
         m = TIMESTAMP_LINE.match(line)

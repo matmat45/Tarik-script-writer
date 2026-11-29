@@ -12,13 +12,19 @@ Learn the techniques, not the words. Nothing from a reference becomes a rule unt
    - If the user gave a link and you can fetch the page or transcript, do that.
    - Otherwise ask only for the transcript text. On YouTube: open the description, click "Show transcript", and copy it.
    - **Any format works:**
-     - **Best: a timestamped, sentence-level transcript** (YouTube's format). The timestamps give real timing.
+     - **Best: anything with timestamps.** YouTube's copied transcript, `.srt`, `.vtt` (including YouTube auto-captions), or JSON (youtube-transcript-api, YouTube json3, Whisper). The timestamps give real timing, and `tools/script_tools.py transcript` reads all of them.
      - **Fine: plain text.** Timing is then estimated from word counts.
      - **Word-level transcript:** merge it into sentences first.
    - Auto-generated captions often have no punctuation. Split them into sentences by meaning before analyzing.
    - **Any language works:** English, French, German, fusha, Darija, other dialects. You're studying technique, not words.
-2. **Fill in the rest if you can:** the creator, the title, the length, how it performed (views compared with that channel's usual), and what the user likes about it. Use what they said and what you can see. Don't ask for these.
-3. **Save** to `references/<creator>-<slug>/transcript.md`, with that information at the top.
+2. **Fill in the rest if you can:** the creator, the title, the length, how it performed (views compared with that channel's usual), and what the user likes about it.
+   - Use what they said, what's in their notes, and what you can see. Don't ask for these: a bare transcript is enough.
+   - **"Why I like it" focuses the analysis.** Analyze those points first and most deeply, then cover the rest. Without it, analyze everything evenly.
+   - **Performance sets the weight.** A video known to beat that channel's usual views is a stronger source than one with unknown or normal results. Say which it is in the analysis, and write it in each `to-test` rule's evidence.
+3. **Save** to `references/<creator>-<slug>/`:
+   - `transcript.md`: the information above at the top, then the transcript. Keep an original `.srt`/`.vtt`/`.json` file next to it, unchanged.
+   - `notes.md`: only if the user gave notes. Save them in their own words.
+   - **If the user already made a folder** in `references/` (with their transcript and maybe a `notes.md`), use that folder: keep its name and their files, read their notes, and add your files next to theirs.
 
 ## Step 2: Analyze
 Write the analysis to `references/<creator>-<slug>/analysis.md`, using `.agents/skills/study-reference/resources/analysis-template.md`.
@@ -28,7 +34,7 @@ Write the analysis to `references/<creator>-<slug>/analysis.md`, using `.agents/
 2. **Structure map:**
    - The chapters, and where each loop opens and closes.
    - The spacing between re-hooks: in seconds if the transcript is timestamped, otherwise in words.
-   - **Timestamped transcript:** run `python3 tools/script_tools.py transcript references/<folder>/transcript.md` (add `--duration <length>` if known). It gives the real speaking pace, the exact text of the first 30 and 60 seconds, and the pace per minute.
+   - **Timestamped transcript:** run `python3 tools/script_tools.py transcript <file>` (add `--duration <length>` if known). Use the original `.srt`/`.vtt`/`.json` file if there is one, otherwise `transcript.md`. It gives the real speaking pace, the exact text of the first 30 and 60 seconds, and the pace per minute.
    - **Plain text:** use `python3 tools/script_tools.py stats`, and `timeline --duration <length>` if you know the length.
 3. **Devices:** each specific technique, with a short quote and why it works.
 4. **Rhythm:** sentence and paragraph length, questions, direct address (from `stats`).
