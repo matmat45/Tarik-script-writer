@@ -685,15 +685,21 @@ def update_undo():
     old, new, tag = sf.read_text().split()
     head = git("rev-parse", "HEAD").stdout.strip()
     if head != new:
-        sys.exit("New work was saved after the update, so undoing it would lose that work. Nothing changed.\n"
-                 f"The pre-update backup point is still there: {tag}")
+        # Commits that only applied this update's upgrade notes are part of the update: undo them too.
+        # Anything else saved since then is real work, and undoing would lose it.
+        after = git("log", "--format=%s", f"{new}..HEAD").stdout.splitlines()
+        if git("merge-base", "--is-ancestor", new, "HEAD").returncode or not after \
+                or not all(s.startswith("upgrade: ") for s in after):
+            sys.exit("New work was saved after the update, so undoing it would lose that work. Nothing changed.\n"
+                     f"The pre-update backup point is still there: {tag}")
     if git("status", "--porcelain").stdout.strip():
         sys.exit("There are unsaved changes. Save (commit) them first. Nothing changed.")
     r = git("reset", "--hard", old)
     if r.returncode:
         sys.exit("Undo failed: " + r.stderr.strip())
     sf.unlink()
-    print(f"Undone. The studio is back to how it was before the update ({tag}).")
+    print(f"Undone. The studio is back to how it was before the update ({tag}),"
+          " including any upgrade notes that update applied to the brain.")
 
 
 def cmd_update(args):

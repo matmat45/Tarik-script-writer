@@ -28,8 +28,9 @@ Updates replace only the engine: skills, tools, and the base style guide. The us
 
 ## Undo the update
 Run `python3 tools/script_tools.py update --undo`.
-- It refuses if new work was saved after the update, because undoing then would lose that work. Relay its message: the pre-update backup point still exists, and the user can decide.
-- Upgrade notes applied after the update are commits too. If any exist, undo will refuse, and it's safest to leave things as they are.
+- It also reverts the upgrade notes that update applied: their `upgrade: …` commits belong to the update. So upgrade notes must always be committed with a message starting `upgrade: `.
+- It refuses if other work was saved after the update (a script edit, a lesson), because undoing would lose that work. Relay its message: the pre-update backup point still exists, and the user can decide.
+- Afterwards, remind them to run `/skills reload`.
 
 ## Back up to GitHub
 1. Run `git push`. It asks the user for permission, as it should.
