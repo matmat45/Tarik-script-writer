@@ -8,12 +8,11 @@ description: Breaks down another creator's script or transcript (in any language
 Learn the techniques, not the words. Nothing from a reference becomes a rule until one of this channel's own videos proves it.
 
 ## Step 1: Save the reference
-1. **Collect.** If the user hasn't given these, ask for:
-   - **The transcript text.** On YouTube, open the description, click "Show transcript", and copy it.
-   - **The creator's name and the video title.**
-   - **How it performed, if known:** views compared with that channel's usual, and the video length.
-   - **What the user likes about it.**
-2. **Save** to `references/<creator>-<slug>/transcript.md`, with that information at the top.
+1. **Get the transcript.** It's the one thing you need.
+   - If the user gave a link and you can fetch the page or transcript, do that.
+   - Otherwise ask only for the transcript text. On YouTube: open the description, click "Show transcript", and copy it.
+2. **Fill in the rest if you can:** the creator, the title, the length, how it performed (views compared with that channel's usual), and what the user likes about it. Use what they said and what you can see. Don't ask for these.
+3. **Save** to `references/<creator>-<slug>/transcript.md`, with that information at the top.
 
 ## Step 2: Analyze
 Write the analysis to `references/<creator>-<slug>/analysis.md`, using `.agents/skills/study-reference/resources/analysis-template.md`.
@@ -32,11 +31,18 @@ Write the analysis to `references/<creator>-<slug>/analysis.md`, using `.agents/
    - Write a new example line, in our voice, about a *different* topic.
    - Never translate or copy their lines.
 
-## Step 3: Propose (the user approves)
+## Step 3: Learn (auto-applied, undoable)
+Apply directly. `to-test` entries are ideas, not rules, so they're safe to add without asking.
 1. **Playbook "To test":** each technique as a concrete rule in the playbook format, with status `to-test` and source `references/<folder>`.
    - If the playbook already has the technique, add this reference as a supporting source instead.
 2. **Swipe file:** structural patterns, as templates. Never their sentences.
 
-Apply only what's approved, then offer to commit.
+If `channel.md` says *Auto-learn: no*, propose these first instead.
+
+Then:
+1. If auto-commit is on: `git add -A && git commit -m "reference: <creator> — <main technique>"`.
+2. **Report:**
+   - the 3 most interesting techniques, one line each
+   - the numbered *Learned* list, ending with "Say 'undo N' to drop any of these."
 
 `/write-script` can pick one `to-test` technique as a video's experiment. That is how ideas from references get tested on this channel.

@@ -16,15 +16,18 @@
 ### Gaps (not in the research; ask the user)
 -
 
+## Story mode
+… because …
+
 ## Central question
 
 ## Promise
 
 ## Hook options
-### A: <hook type>
-### B: <hook type>
-### C: <hook type>
-**Recommended:** … because …
+### A: <hook type> (used in the script)
+### B: <hook type> (alternative: "use hook B" swaps it in)
+### C: <hook type> (alternative)
+**Why A:** …
 
 ## Beats
 | # | Chapter | Purpose | Loop opened | Key facts | Reveal | Re-hook out | Words |

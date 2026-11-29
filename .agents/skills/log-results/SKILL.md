@@ -1,6 +1,6 @@
 ---
 name: log-results
-description: Analyzes a published video's YouTube Studio results (retention graph, average percentage viewed, drop-off points, comments) against the exact script that was recorded, works out which writing choices helped or hurt, and updates the channel's rules with evidence. Use when the user shares video stats, analytics, retention or performance, says a video succeeded or failed, or says "results", "analytics", "النتائج", "الفيديو نجح", "الفيديو ما نجحش".
+description: Analyzes a published video's results against the exact script that was recorded, works out which writing choices helped or hurt, and updates the channel's rules with evidence. It works with anything from a full YouTube Studio export or a retention-graph screenshot to a single sentence like "it flopped". Use when the user shares video stats, analytics, retention, a screenshot or comments, or says a video succeeded or failed, e.g. "results", "analytics", "النتائج", "الفيديو نجح", "الفيديو ما نجحش".
 ---
 
 # Learn from results
@@ -12,18 +12,27 @@ Performance has many causes: topic, title, thumbnail, editing, upload timing. Cr
 
 ## Step 1: Find the video and its final script
 - **Folder:** the one the user names. Otherwise the most recent one whose `brief.md` says `status: final` or `published`.
-- **Script:** `final.md`. If it's missing, ask which file was recorded and copy that file to `final.md`.
+- **Script:** `final.md`. If it's missing, assume the current `script.md` is what was recorded, copy it to `final.md`, and say so.
 - **Context:** read `brief.md` (hook type, experiment, rules applied) and `outline.md` (chapters, loops).
 
 ## Step 2: Collect the numbers
 Copy `.agents/skills/log-results/resources/results-template.md` to `results.md`. If it already exists, update it: results can come in at 48 hours, 7 days and 28 days.
 If the user shares a screenshot of the retention graph and you can read images, take the numbers from it.
 
-**Required.** Ask once for whatever is missing:
+**Work with whatever the user gives you. Never block on missing numbers.**
+
+The most useful numbers:
 - video length (mm:ss), and when the narration starts if the video opens without voice
 - average percentage viewed (APV) and average view duration (AVD)
 - retention at 0:30
 - the biggest drops (timestamp and how steep) and any bumps or spikes (rewatches)
+
+If some of these are missing:
+- Analyze what you have.
+- In your report, say which 1–2 missing numbers would sharpen the analysis most.
+- If you need the video length and don't have it, estimate it from `stats`.
+
+**Qualitative feedback** ("it did great", "it flopped", "people loved the ending") is a weak signal. Record it, and keep the lessons low-confidence.
 
 **Optional:**
 - views and impressions at 7d and 28d
@@ -53,6 +62,7 @@ For each drop or spike, record:
   - How does retention at 0:30 compare with the channel average (from `brain/scoreboard.md`)?
   - Which hook type was used?
   - Did the first ~15 seconds confirm the title's promise?
+- **Story mode:** how did this mode do, compared with the other modes in `scoreboard.md`? Only meaningful once there are a few videos in each mode.
 - **Body:** where do viewers leave, relative to the chapter transitions and re-hooks?
 - **Ending:** how is retention in the last 10%? Did an end-signal come too early?
 - **Experiment:** did it work, not work, or come out inconclusive? Why?
@@ -71,12 +81,26 @@ Write these in `results.md`:
 - **The 3 biggest lessons.**
 - **What to do differently next time.**
 
-## Step 6: Propose updates (the user approves)
-Put everything in one numbered list:
-1. **Playbook:** for each rule used, an evidence line with the moment and the number. Then promotions and demotions per the thresholds in `brain/playbook.md`, and new `hypothesis` rules from clear patterns.
+## Step 6: Learn (auto-applied, undoable)
+Following the policy in `brain/playbook.md` (*How learning gets applied*), apply directly:
+1. **Playbook:**
+   - For each rule used, an evidence line with the moment and the number.
+   - Promotions and demotions per the thresholds.
+   - New `hypothesis` rules from clear patterns, scoped to the story mode when the lesson is mode-specific.
 2. **Swipe file:** hooks, re-hooks and lines that held or spiked retention, with the number.
-3. **Scoreboard:** complete the row (length, APV, 0:30, AVD, views, verdict, key lesson). Once there are ≥ 3 analyzed videos, update the channel averages.
+3. **Scoreboard:** complete the row (length, story mode, APV, 0:30, AVD, views, verdict, key lesson). Once there are ≥ 3 analyzed videos, update the channel averages.
 4. **Speaking pace:** words in `final.md` (from `stats`) ÷ narration minutes. Update the speaking pace in `brain/channel.md`, averaging it with the previous value if there is one.
 
-Apply only the approved items. Set `status: analyzed` in `brief.md`. Offer to commit:
-`git add -A && git commit -m "results: <video> — <main lesson>"`
+If `channel.md` says *Auto-learn: no*, propose these as a numbered list and apply only what's approved.
+
+Then:
+1. Set `status: analyzed` in `brief.md`.
+2. Write the numbered *Learned* list at the end of `results.md`.
+3. If auto-commit is on: `git add -A && git commit -m "results: <video> — <main lesson>"`.
+
+## Step 7: Report
+Keep it short:
+- the verdict
+- the 3 lessons
+- the numbered *Learned* list, ending with "Say 'undo N' to drop any of these."
+- which missing numbers would help next time, if any
