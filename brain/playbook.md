@@ -82,8 +82,9 @@ Results follow the same logic: a retention drop counts against a rule only in th
   - + 2026-12-01 · edit · videos/2026-12-01-slug round 1 · [investigation · serious · economy · hook]: what happened
   - ~ 2026-12-03 · kept · videos/2026-12-01-slug · [investigation · serious · economy · hook]: applied in ¶1–3, survived unchanged to final
   - − 2026-12-20 · result · videos/2026-12-15-slug · [rise and fall · light · culture · hook]: what happened
+  - · 2026-12-21 · context-split · videos/2026-12-15-slug round 1 · [rise and fall · light · culture · hook]: narrowed to serious topics, see R-012
 ```
-`+` = for, `−` = against, `~` = kept unchanged (half a signal).
+`+` = for, `−` = against, `~` = kept unchanged (half a signal), `·` = recorded but doesn't count (numbers before there's a baseline, a context split, a note).
 IDs only go up (R-001, R-002…). Never reuse an ID, even for a retired rule.
 
 ## Active rules
