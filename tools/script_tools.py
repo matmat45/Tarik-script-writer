@@ -14,6 +14,10 @@ Commands
   diff     OLD NEW
            What changed between two versions of a script: paragraph- and word-level changes,
            edit rate, which untouched paragraphs come before/after the last edit, and [[notes]].
+  transcript FILE [--duration MM:SS] [--clean]
+           Reads a timestamped transcript (e.g. YouTube "Show transcript", any language):
+           real speaking pace, the exact text of the first 30 and 60 seconds, and pace per minute.
+           --clean prints the text without timestamps.
 
 Script conventions: "# " title, "## " chapter headings (not narrated), paragraphs separated by
 blank lines. [تحقق: ...], [حساس: ...] and [[notes]] are markers, not narration.
@@ -497,6 +501,76 @@ def cmd_diff(args):
     print("\n\n".join(sections) if sections else "No changes.")
 
 
+# ---------------------------------------------------------------- transcript
+
+TIMESTAMP_LINE = re.compile(r"^\s*[\[(]?(\d{1,2}:\d{2}(?::\d{2})?)[\])]?\s*[-–:]?\s*(.*)$")
+# YouTube's transcript panel sometimes adds accessibility lines like "4 seconds" or "1 minute, 5 seconds".
+SPOKEN_DURATION = re.compile(r"^\s*\d+\s+(seconds?|minutes?|hours?)(\s*,\s*\d+\s+(seconds?|minutes?))*\s*$", re.I)
+
+
+def parse_transcript(path):
+    segments, pending, current = [], None, None
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.strip() or SPOKEN_DURATION.match(line):
+            continue
+        m = TIMESTAMP_LINE.match(line)
+        if m:
+            t, rest = parse_time(m.group(1)), m.group(2).strip()
+            if rest:
+                current = {"t": t, "text": rest}
+                segments.append(current)
+                pending = None
+            else:
+                pending = t
+            continue
+        if pending is not None:
+            current = {"t": pending, "text": line.strip()}
+            segments.append(current)
+            pending = None
+        elif current is not None:
+            current["text"] += " " + line.strip()
+        # Text before the first timestamp (title, notes) is ignored.
+    return segments
+
+
+def cmd_transcript(args):
+    segs = parse_transcript(args.file)
+    if len(segs) < 2:
+        sys.exit("No timestamps found. For plain text, use: stats FILE")
+    if args.clean:
+        print("\n".join(s["text"] for s in segs))
+        return
+    for s in segs:
+        s["words"] = len(words(s["text"]))
+    total = sum(s["words"] for s in segs)
+    before_last = total - segs[-1]["words"]
+    pace = before_last / (segs[-1]["t"] / 60) if segs[-1]["t"] > 0 else 0
+    if args.duration:
+        duration = parse_time(args.duration)
+    else:
+        duration = segs[-1]["t"] + (segs[-1]["words"] / pace * 60 if pace else 0)
+    print(f"File: {args.file}")
+    print(f"Segments: {len(segs)} · Words: {total:,} · Length: {fmt_time(duration)}"
+          + ("" if args.duration else " (estimated from the last timestamp)"))
+    print(f"Speaking pace: {pace:.0f} words per minute")
+
+    for limit in (30, 60):
+        part = [s for s in segs if s["t"] < limit]
+        n = sum(s["words"] for s in part)
+        print(f"\n## First {limit} seconds ({n} words)")
+        print(" ".join(s["text"] for s in part))
+
+    print("\n## Pace per minute (a drop = slower delivery, pauses or visual-only moments)")
+    print("| Minute | Words | Opens with |")
+    print("|---|---|---|")
+    buckets = {}
+    for s in segs:
+        buckets.setdefault(int(s["t"] // 60), []).append(s)
+    for minute in range(int(duration // 60) + 1):
+        b = buckets.get(minute, [])
+        print(f"| {minute}:00 | {sum(s['words'] for s in b)} | {preview(b[0]['text'], 8) if b else '—'} |")
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -525,6 +599,12 @@ def main():
     d.add_argument("old")
     d.add_argument("new")
     d.set_defaults(func=cmd_diff)
+
+    tr = sub.add_parser("transcript", help="pace, hook text and pace per minute from a timestamped transcript")
+    tr.add_argument("file")
+    tr.add_argument("--duration", help="real video length, MM:SS (default: estimated from the last timestamp)")
+    tr.add_argument("--clean", action="store_true", help="print the text only, without timestamps")
+    tr.set_defaults(func=cmd_transcript)
 
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):

@@ -42,7 +42,11 @@ Then look *across* the changes for patterns. For example:
 - "They cut every rhetorical question."
 - "They split every sentence over ~15 words."
 
-Then check each pattern against `brain/playbook.md`. Does it confirm a rule (evidence for) or contradict one (evidence against)?
+Then check each pattern against `brain/playbook.md`. Does it confirm a rule (evidence for) or contradict one?
+- **Confirms:** evidence for, tagged with this video's context (from `brief.md`).
+- **Contradicts:** don't just count it against the rule. Follow *When evidence disagrees: context first* in `brain/playbook.md`.
+  - Did this rule come from a different kind of video (story mode, tone, topic, part of the script)?
+  - If so, the rule probably needs a narrower scope, not a demotion.
 
 **When a reason is ambiguous**, pick the most likely reading and act on it. Don't ask now.
 
@@ -70,7 +74,11 @@ Following the policy in `brain/playbook.md` (*How learning gets applied*), apply
   - **MSA or foreign terms they kept:** add to *Accepted terms*.
 - **Playbook** (`brain/playbook.md`):
   - **New rules from patterns:** status `hypothesis`, concrete and testable, in the playbook format, with the next free ID. If they stated it as a rule ("never…", "always…"), use `user-rule`.
-  - **Existing rules:** add evidence lines for or against, then promote or demote using the thresholds.
+  - **Existing rules:**
+    - Add evidence lines for or against, each tagged with this video's context.
+    - For a contradiction, use the context-first procedure: narrow and split, demote, or mark `context?`.
+    - Then promote or demote using the thresholds.
+  - **Every new rule** gets an *Applies to* that matches the context it was learned in, unless the user stated it as a general rule. A lesson from one light culture video is not yet a lesson about all videos.
 - **Channel** (`brain/channel.md` → *Learned*): channel-wide preferences such as how they address the viewer, persona, tone, length or story mode. Add each with its source.
 - **Swipe file** (`brain/swipe-file.md`): the user's own lines that are great examples of their voice.
 
@@ -94,6 +102,7 @@ If `channel.md` says *Auto-learn: no*, propose these changes as a numbered list 
 5. **Report.** Keep it short:
    - **What I changed in the rest:** grouped by which of their patterns each change follows.
    - **Assumptions:** "I read your cut in ¶5 as 'too formal'. If it was for another reason, tell me." Only include these when it matters.
+   - **One question, only if needed:** when a contradiction was marked `context?`, ask the single question from the playbook's context-first procedure. The work never waits for the answer; the answer only decides the rule.
    - **Learned:** a numbered list, one line each, e.g. «1. لماذا → علاش (lexicon)» or «2. R-004 (hypothesis): cut rhetorical questions the next sentence answers».
    - "Say 'undo 2' to drop any of these."
 
@@ -104,5 +113,8 @@ If `channel.md` says *Auto-learn: no*, propose these changes as a numbered list 
    - Record the edit rate as `v1_edit_rate` in `brief.md`, and set `status: final`.
    - Add the video's row to `brain/scoreboard.md`: date, folder, topic, story mode, words, v1 edit rate.
    - Tell the user how it compares to previous videos. This number falling is the proof that the system is learning.
-4. **Commit locally.**
-5. **Tell them** that after publishing they can send the YouTube Studio numbers, or a screenshot of the retention graph, any time. ~7 days and 28 days after publishing are the most useful points.
+4. **Credit what survived.** For each rule under *Rules applied* in `brief.md`, look at where it was applied and check those passages in the `v1-ai.md` → `final.md` diff.
+   - **Survived unchanged or nearly unchanged:** add a `kept` evidence line (`~`) with this video's context tag. Silence is approval, worth half a signal.
+   - **Heavily changed:** that was already counted during the edit rounds. Don't count it twice.
+5. **Commit locally.**
+6. **Tell them** that after publishing they can send the YouTube Studio numbers, or a screenshot of the retention graph, any time. ~7 days and 28 days after publishing are the most useful points.

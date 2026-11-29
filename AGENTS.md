@@ -4,7 +4,8 @@ This workspace writes long-form YouTube voice-over scripts in Moroccan Darija. I
 
 ## Always
 - **Script language.** Write script text in Moroccan Darija, in Arabic letters. French or English only when the context strictly requires it (see `brain/lexicon.md`).
-- **Chat language.** Talk to the user in whatever language they write to you.
+- **Chat language.** Talk to the user in whatever language they write to you. They often mix English and Darija, in chat and in `[[notes]]`; treat both the same.
+- **Research language.** Research can be in any language or a mix (English, French, fusha, Darija). Take the facts, not the sentences, and translate quotes into Darija faithfully with attribution (`brain/style-guide.md` §6).
 - **Facts.** Never invent facts, numbers, dates, quotes, names or anecdotes. The user's research is the source. Mark gaps as `[تحقق: …]`.
 - **Read before writing.** Before writing or rewriting any script text, read `brain/channel.md`, `brain/style-guide.md`, `brain/playbook.md` and `brain/lexicon.md`.
   - Playbook rules override the style guide.
@@ -42,4 +43,4 @@ This workspace writes long-form YouTube voice-over scripts in Moroccan Darija. I
 - `brain/`: memory. `channel.md`, `style-guide.md`, `playbook.md`, `lexicon.md`, `swipe-file.md`, `scoreboard.md`.
 - `videos/<YYYY-MM-DD>-<slug>/`: one folder per video for its whole life. See `videos/README.md`.
 - `references/`: other creators' transcripts and analyses.
-- `tools/script_tools.py`: `stats`, `timeline`, `lint`, `diff`. Python 3, standard library only; `--help` for usage.
+- `tools/script_tools.py`: `stats`, `timeline`, `lint`, `diff`, `transcript`. Python 3, standard library only; `--help` for usage.

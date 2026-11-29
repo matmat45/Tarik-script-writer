@@ -4,6 +4,9 @@
 ### Key facts
 - fact (research.md: section or line)
 
+### Quotes
+- **Who:** … · **original:** «…» · **Darija:** «…»
+
 ### Hook candidates
 - the most surprising, specific or emotional facts
 

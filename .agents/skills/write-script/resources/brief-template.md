@@ -13,6 +13,9 @@ v1_edit_rate:
 ## From the user
 _(Topic, notes, questions to answer, things to include or avoid, as given.)_
 
+## Context tag
+`<story mode> · <tone> · <topic type>`, e.g. `investigation · serious · economy`. Every evidence line learned from this video carries it.
+
 ## Style decisions (made by the AI, with reasons)
 - **Story mode:** … because …
 - **Angle:** … because …
@@ -32,4 +35,6 @@ _(If known. The hook must confirm this promise within ~15 seconds.)_
 - **Rule / technique:** R-… | **Why:** … | **How we'll judge it:** …
 
 ## Rules applied
-- R-…
+_(Which rule, and where. At "final", rules whose passages survived get credit.)_
+- R-… · where: hook ¶1–3
+- R-… · where: chapter 2

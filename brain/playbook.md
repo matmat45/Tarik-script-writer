@@ -41,6 +41,30 @@ If `channel.md` sets *Auto-learn: no*, every change is proposed first instead.
 - **Evidence against:** one signal against → note it. Two signals against → demote one level (`hypothesis` and `to-test` go straight to `retired`).
 - **Evidence ranks:** your published results > your edits > other creators.
 - **No baseline, no promotion from numbers.** Until ≥ 3 videos are analyzed, retention numbers are recorded as evidence but don't count toward a promotion: one video has nothing to compare against. Viewer comments count at any time.
+- **Kept unchanged = half a signal.** When a script goes final and the passages where a rule was applied survived the user's edits, the rule gets a `kept` evidence line (`~`).
+  - Two `kept` lines count as one signal.
+  - `kept` lines alone never create a rule; they only support rules that already exist.
+
+## When evidence disagrees: context first
+A rule can be right for one kind of video and wrong for another. So before counting evidence *against* a rule, check the context.
+
+Every evidence line carries the video's **context tag**: `[story mode · tone · topic type · part of the script]`, e.g. `[investigation · serious · economy · hook]`. `brief.md` records each video's tag.
+
+When new evidence contradicts a rule:
+1. **Compare contexts.** Put the context of the new evidence next to the contexts of the rule's supporting evidence.
+2. **Different contexts explain it** (e.g. the rule came from serious investigations; this was a light culture topic):
+   - Don't demote the rule.
+   - Narrow its *Applies to* to the context where it worked.
+   - Create a new `hypothesis` rule for the new context, and cross-reference the two ("see R-00X").
+   - Both stay active, each in its own context.
+3. **Same context:** this is genuine evidence against. Apply the demotion thresholds.
+4. **Unclear:**
+   - Keep the rule, add the evidence line, and mark the status `· context?` (e.g. `hypothesis · context?`).
+   - Ask the user one short question at the end of the report, e.g. "In video 1 you kept the long build-up; here you cut it. Is that because this topic is lighter, or have you changed your mind?"
+   - Their answer settles it: a different context → step 2; a changed mind → demote, or retire if they say so.
+   - Until it's settled, a `context?` rule is applied only where the context matches its supporting evidence.
+
+Results follow the same logic: a retention drop counts against a rule only in the context where it happened.
 - **Never style evidence:** a fact correction or a topic-specific change.
 - **Rule quality:** each rule is one concrete, testable sentence.
   - Good: «Cut rhetorical questions that the very next sentence answers.»
@@ -53,11 +77,13 @@ If `channel.md` sets *Auto-learn: no*, every change is proposed first instead.
 - **Rule:** one concrete, testable sentence
 - **Why:** the reason
 - **Applies to:** hook | setup | structure | re-hooks | sentences | vocabulary | tone | facts | ending | all (plus a story mode or topic limit, if any, e.g. "hook · investigation mode")
-- **Status:** hypothesis
+- **Status:** hypothesis   (add "· context?" while a contradiction is unresolved)
 - **Evidence:**
-  - + 2026-12-01 · edit · videos/2026-12-01-slug round 1: what happened
-  - − 2026-12-20 · result · videos/2026-12-01-slug: what happened
+  - + 2026-12-01 · edit · videos/2026-12-01-slug round 1 · [investigation · serious · economy · hook]: what happened
+  - ~ 2026-12-03 · kept · videos/2026-12-01-slug · [investigation · serious · economy · hook]: applied in ¶1–3, survived unchanged to final
+  - − 2026-12-20 · result · videos/2026-12-15-slug · [rise and fall · light · culture · hook]: what happened
 ```
+`+` = for, `−` = against, `~` = kept unchanged (half a signal).
 IDs only go up (R-001, R-002…). Never reuse an ID, even for a retired rule.
 
 ## Active rules

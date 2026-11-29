@@ -88,6 +88,10 @@ Stay consistent within and across scripts. This matters even more if an AI voice
 | على سبيل المثال | مثلا | fusha | seed |
 | بشكل كبير | بزاف | fusha | seed |
 | من ناحية أخرى | ومن جهة خرى | fusha | seed |
+| بالتالي / وبالتالي | داكشي علاش / يعني | fusha connector | seed |
+| من خلال | ب / عن طريق | fusha connector | seed |
+| يعتبر / تعتبر / يُعتبر | كيتحسب / كيعتابر | fusha | seed |
+| حيث أن / حيث إن | حيت | fusha connector | seed |
 
 ## Clichés and AI tells
 
