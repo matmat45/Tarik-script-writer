@@ -40,6 +40,7 @@ If `channel.md` sets *Auto-learn: no*, every change is proposed first instead.
 
 - **Evidence against:** one signal against → note it. Two signals against → demote one level (`hypothesis` and `to-test` go straight to `retired`).
 - **Evidence ranks:** your published results > your edits > other creators.
+- **No baseline, no promotion from numbers.** Until ≥ 3 videos are analyzed, retention numbers are recorded as evidence but don't count toward a promotion: one video has nothing to compare against. Viewer comments count at any time.
 - **Never style evidence:** a fact correction or a topic-specific change.
 - **Rule quality:** each rule is one concrete, testable sentence.
   - Good: «Cut rhetorical questions that the very next sentence answers.»

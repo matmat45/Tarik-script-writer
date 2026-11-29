@@ -26,6 +26,20 @@ The AI reads those files before every script and updates them after every piece 
    cd Tarik-script-writer && agy
    ```
 4. Optional: install Python 3 for the helper tools (word counts, timeline, Darija lint, diff). The skills work without it; the AI then does those checks by reading the files.
+5. Optional: stop the permission prompts. The skills run the helper tool, copy files and make local git commits. To let them do that without asking each time, add this to `~/.gemini/antigravity-cli/settings.json`. If the file already has other settings, keep them and add the `permissions` block next to them.
+   ```json
+   {
+     "permissions": {
+       "allow": [
+         "command(python3 tools/script_tools.py)", "command(python tools/script_tools.py)",
+         "command(mkdir)", "command(cp)", "command(ls)", "command(cat)",
+         "command(git status)", "command(git diff)", "command(git log)",
+         "command(git add)", "command(git commit)"
+       ]
+     }
+   }
+   ```
+   Antigravity has no per-project permission file, so this goes in your user settings. It only allows local commits; pushing still asks.
 
 That's it. `brain/channel.md` fills itself in as the AI learns your preferences. You can edit it whenever you like, and anything you write there counts as a firm rule.
 
