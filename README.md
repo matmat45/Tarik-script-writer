@@ -40,6 +40,8 @@ The AI reads those files before every script and updates them after every piece 
    }
    ```
    Antigravity has no per-project permission file, so this goes in your user settings. It only allows local commits; pushing still asks.
+   The same `python3 tools/script_tools.py` rule also lets the YouTube downloader (below) reach the internet. Antigravity's sandbox has no network, but a command with an allow rule may run outside it.
+6. Optional: install [yt-dlp](https://github.com/yt-dlp/yt-dlp), so you can give it YouTube links to study. Use `pip install -U yt-dlp`, `brew install yt-dlp` or `winget install yt-dlp`.
 
 That's it. `brain/channel.md` fills itself in as the AI learns your preferences. You can edit it whenever you like, and anything you write there counts as a firm rule.
 
@@ -79,10 +81,13 @@ Repeat this as often as you like. You don't have to edit the whole script: edit 
 
 It matches the drops in the graph to the exact sentences that were playing and learns from them. About 7 days and 28 days after publishing are the most useful times to send numbers.
 
-**Any time:** paste another creator's script or transcript, in any language. It extracts their techniques as ideas to test, and keeps only the ones that work on *your* videos.
-- **Best format:** anything with timestamps: YouTube's "Show transcript" text, `.srt`, `.vtt`, or JSON. It then measures the real timing: hook length in seconds, pace, re-hook spacing.
+**Any time:** give it videos from other creators, in any language. It extracts their techniques as ideas to test, and keeps only the ones that work on *your* videos.
+- **Easiest: YouTube links.** Paste one link, several, or a channel ("study the last 5 videos of this channel"). With yt-dlp installed, it downloads each video's captions, chapters, description and top comments.
+  - It also measures **how the video performed** against that channel's usual views, so you don't have to look it up.
+  - With several videos, it also compares them: what the strongest ones share.
+- **Or paste/name a transcript:** anything with timestamps works best: YouTube's "Show transcript" text, `.srt`, `.vtt`, or JSON. It then measures the real timing: hook length in seconds, pace, re-hook spacing.
 - **Plain text** works too.
-- **Your notes are optional but valuable:** why you like it (the analysis focuses there), and how it performed (an outlier counts as stronger evidence). See `references/README.md`.
+- **Your notes are optional but valuable:** why you like it (the analysis focuses there), and how it performed if you're not giving a link (an outlier counts as stronger evidence). See `references/README.md`.
 - **Darija creators** can also teach it natural Darija phrasing, which it saves as phrasing to try, not as your voice.
 
 The slash commands (`/write-script`, `/adapt-edits`, `/log-results`, `/study-reference`, `/consolidate`) exist as shortcuts, but you never need them. If you start a new skill mid-session, run `/skills reload`.
@@ -124,7 +129,7 @@ brain/
   scoreboard.md        every video's numbers, story mode and edit rate
 videos/<date-slug>/    one folder per video (see videos/README.md)
 references/            other creators' transcripts and analyses
-tools/script_tools.py  stats · timeline · lint · diff · transcript
+tools/script_tools.py  stats · timeline · lint · diff · transcript · fetch
 ```
 
 ## Helper tools
@@ -144,6 +149,10 @@ python3 tools/script_tools.py diff videos/<folder>/versions/v1-ai.md videos/<fol
 ```bash
 python3 tools/script_tools.py transcript references/<folder>/transcript.md
 ```
+```bash
+python3 tools/script_tools.py fetch https://www.youtube.com/watch?v=… https://youtu.be/…
+```
+Downloads YouTube references (needs yt-dlp). For a channel or playlist, add `--limit 5`. If YouTube asks for a sign-in check, add `--cookies-from-browser chrome`.
 For a timestamped reference transcript: real pace, the exact first 30 and 60 seconds, and pace per minute.
 
 On Windows, use `python` instead of `python3`.

@@ -17,7 +17,7 @@ This workspace writes long-form YouTube voice-over scripts in Moroccan Darija. I
   - research or a topic → `/write-script`
   - any reaction to a draft (edits, `[[notes]]`, a pasted version, "too formal", "use hook B", "final") → `/adapt-edits`
   - stats, a retention screenshot, "it flopped" → `/log-results`
-  - someone else's script, transcript or link → `/study-reference`
+  - YouTube links (one, several, or a channel), or someone else's script or transcript → `/study-reference`
 - **Decide, don't ask.** Make the creative calls yourself (story mode, angle, hook, length, tone) and explain them briefly. Ask only when you're truly blocked.
 - **Auto-learn.** Apply lessons to `brain/` right away, following *How learning gets applied* in `brain/playbook.md`. Show a short numbered *Learned* list each time.
   - Still ask before editing or deleting a `user-rule`, or rewriting `style-guide.md`.
@@ -43,4 +43,4 @@ This workspace writes long-form YouTube voice-over scripts in Moroccan Darija. I
 - `brain/`: memory. `channel.md`, `style-guide.md`, `playbook.md`, `lexicon.md`, `swipe-file.md`, `scoreboard.md`.
 - `videos/<YYYY-MM-DD>-<slug>/`: one folder per video for its whole life. See `videos/README.md`.
 - `references/`: other creators' transcripts and analyses.
-- `tools/script_tools.py`: `stats`, `timeline`, `lint`, `diff`, `transcript`. Python 3, standard library only; `--help` for usage.
+- `tools/script_tools.py`: `stats`, `timeline`, `lint`, `diff`, `transcript`, `fetch` (YouTube via yt-dlp). Python 3, standard library only; `--help` for usage.
