@@ -1,11 +1,23 @@
 ---
 name: consolidate
-description: Reviews and cleans the channel's memory (playbook rules, lexicon, swipe file, scoreboard). It merges duplicates, resolves contradictions, promotes or retires rules by evidence, folds proven rules into the style guide, and reports what the system has learned so far. Use every ~5 videos, when the playbook feels long or contradictory, or when the user asks "what have you learned", "clean up the rules", "راجع القواعد", "شنو تعلمتي".
+description: Reviews and cleans the channel's memory (playbook rules, lexicon, swipe file, scoreboard). It merges duplicates, resolves contradictions, promotes or retires rules by evidence, folds proven rules into the style guide, and reports what the system has learned so far. Use every ~5 videos (the AI suggests it on its own), when the playbook feels long or contradictory, or when the user asks "what have you learned", "clean up the rules", "راجع القواعد", "شنو تعلمتي".
 ---
 
 # Consolidate the brain
 
-A short, sharp rulebook writes better scripts than a long one. Be careful and conservative: propose every change, and apply only what the user approves.
+A short, sharp rulebook writes better scripts than a long one.
+
+**Apply routine cleanup directly:**
+- merging duplicates
+- re-counting evidence and fixing statuses per the thresholds
+- retiring stale `hypothesis` and `to-test` rules
+- pruning the swipe file
+- fixing lexicon duplicates
+
+**Ask first, in one numbered list, only for the changes that matter:**
+- folding proven rules into `style-guide.md`
+- editing or retiring a `user-rule`
+- contradictions where the evidence is balanced
 
 ## Step 1: Read everything
 - Everything in `brain/`.
@@ -36,9 +48,11 @@ Target: **≤ 40 active rules.**
 ## Step 4: Learning report
 Show the user:
 1. **Trends** from `brain/scoreboard.md`, across videos: v1 edit rate, APV, retention at 0:30. Is each one improving?
-2. **The top 5 things the system knows for sure** (proven rules and user-rules).
-3. **What's being tested now,** plus 1–3 suggested experiments for the next videos.
-4. **The proposed changes from Steps 2–3,** as one numbered list.
+2. **Story modes:** which modes have worked best on this channel so far, and for which kinds of topics.
+3. **The top 5 things the system knows for sure** (proven rules and user-rules).
+4. **What's being tested now,** plus 1–3 suggested experiments for the next videos.
+5. **Cleanup done:** a numbered list. "Undo N" works on these.
+6. **Needs your OK:** a numbered list of the changes that need approval (see the top of this skill).
 
-Apply only the approved changes. Offer to commit:
+Apply the approved items. If auto-commit is on:
 `git add -A && git commit -m "consolidate: <summary>"`

@@ -1,6 +1,6 @@
 # Script studio: always-on rules
 
-This workspace writes long-form YouTube voice-over scripts in Moroccan Darija. It learns from every edit the user makes and every result they log. The memory lives in `brain/`, not in the model, so read it, use it, and keep it accurate.
+This workspace writes long-form YouTube voice-over scripts in Moroccan Darija. It learns from every piece of feedback the user gives and every result they share. The memory lives in `brain/`, not in the model, so read it, use it, and keep it accurate.
 
 ## Always
 - **Script language.** Write script text in Moroccan Darija, in Arabic letters. French or English only when the context strictly requires it (see `brain/lexicon.md`).
@@ -9,17 +9,32 @@ This workspace writes long-form YouTube voice-over scripts in Moroccan Darija. I
 - **Read before writing.** Before writing or rewriting any script text, read `brain/channel.md`, `brain/style-guide.md`, `brain/playbook.md` and `brain/lexicon.md`.
   - Playbook rules override the style guide.
   - The user's direct instructions override both.
-- **The brain changes only with approval.** Anything in `brain/` is a proposal: show the exact change and apply it only after the user approves.
 - **Frozen files.** Never modify `videos/*/versions/*` or `videos/*/final.md`. They are the record that learning depends on.
-- **Feedback in chat counts.** When the user comments on style, wording or structure in chat, it's a learning signal. Apply it, and offer to record it with `/adapt-edits`.
-- **Commit the lessons.** After changes in `brain/`, offer to commit them with a message that states the lesson. Git history is the record of how the style evolved.
 
-## Commands
+## Frictionless by default
+- **No commands needed.** Work out what the user wants from what they send, and run the matching skill:
+  - research or a topic → `/write-script`
+  - any reaction to a draft (edits, `[[notes]]`, a pasted version, "too formal", "use hook B", "final") → `/adapt-edits`
+  - stats, a retention screenshot, "it flopped" → `/log-results`
+  - someone else's script, transcript or link → `/study-reference`
+- **Decide, don't ask.** Make the creative calls yourself (story mode, angle, hook, length, tone) and explain them briefly. Ask only when you're truly blocked.
+- **Auto-learn.** Apply lessons to `brain/` right away, following *How learning gets applied* in `brain/playbook.md`. Show a short numbered *Learned* list each time.
+  - Still ask before editing or deleting a `user-rule`, or rewriting `style-guide.md`.
+- **Undo.** When the user says "undo N" (or "forget that", "that was a one-off"):
+  1. Find item N in the most recent *Learned* list (in that video's `edits-log.md` or `results.md`).
+  2. Revert exactly that change in `brain/`.
+  3. Mark it *Undone* in the log.
+  4. Commit.
+- **Auto-commit.** After each round of changes, commit locally with a message that states the lesson. Never push unless the user asks.
+- **Consolidate.** Every 5th video added to `brain/scoreboard.md`, suggest running `/consolidate`.
+- **Settings.** `brain/channel.md` → *Workflow preferences* can turn auto-learn or auto-commit off, or turn on the outline checkpoint before drafting. Respect those settings.
+
+## Commands (optional shortcuts)
 | Command | When |
 |---|---|
-| `/write-script` | New video: research + notes → outline → Darija script |
-| `/adapt-edits` | After the user edits `script.md` or gives feedback; also "this is final" |
-| `/log-results` | After publishing: YouTube Studio numbers → lessons |
+| `/write-script` | New video: research → Darija script, with the style decided from the material |
+| `/adapt-edits` | Any feedback on a draft; also "this is final" |
+| `/log-results` | After publishing: numbers, screenshot or impressions → lessons |
 | `/study-reference` | Another creator's script → techniques to test |
 | `/consolidate` | Every ~5 videos: clean up and report what's been learned |
 

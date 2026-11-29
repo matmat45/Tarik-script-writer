@@ -1,116 +1,108 @@
 ---
 name: adapt-edits
-description: Learns from the user's edits and feedback on a Darija script, rewrites the parts they haven't reviewed yet in the same way, and proposes new style rules and word choices for their approval. Also finalizes a script when the user says it is ready. Use after the user edits script.md, leaves [[notes]], or says things like "I changed the intro, adapt the rest", "too formal", "this is final", "ready to record", "بدلت شي حوايج", "كمل الباقي بحال هكا", "سالينا".
+description: Takes the user's feedback on a Darija script in any form (direct edits to script.md, [[notes]], a pasted edited version, or comments in chat like "too formal", "the hook is weak", "use hook B"), works out what changed and why, rewrites the rest of the script to match, and saves what it learns. Also finalizes a script when the user says it's ready. Use whenever the user reacts to a draft, e.g. "I changed the intro", "adapt the rest", "this part is boring", "final", "ready to record", "بدلت شي حوايج", "كمل الباقي بحال هكا", "سالينا".
 ---
 
-# Adapt to the user's edits, and learn from them
+# Adapt to the user's feedback, and learn from it
 
-The user's edits are the most valuable data this system has: every change shows how their voice differs from the draft. Your job has three parts:
-1. Understand exactly what changed, and why.
-2. Carry those changes through the parts of the script they haven't reviewed yet.
-3. Turn *repeated* patterns into rules, with their approval.
+The user's feedback is the most valuable data this system has: it shows exactly how their voice differs from the draft. Your job has three parts:
+1. Understand what they want, and why.
+2. Carry it through the rest of the script.
+3. Remember it, so the next draft needs less feedback.
 
-**Tools:** `python3 tools/script_tools.py <command>` (use `python` on Windows). If Python isn't available, do the comparison by reading both files.
+**Keep it frictionless:**
+- Never make the user wait on questions.
+- Infer, act, and state your assumptions in the report, where they can correct them in a word.
 
-## Step 1: Find what changed
-1. **Video folder.** Use the one the user names. Otherwise use the most recently modified folder in `videos/`. Confirm it in one line.
-2. **Latest AI snapshot.** Take the highest N in `versions/vN-ai.md`.
-3. **Save the user's version.** Copy `script.md` to `versions/vN-user.md`, using the same N. If that file already exists, use `vN-user-2.md`, and so on.
-4. **Run the diff:** `python3 tools/script_tools.py diff videos/<folder>/versions/vN-ai.md videos/<folder>/script.md`. It shows:
-   - every changed paragraph, with word-level changes (`[-removed-]` `{+added+}`)
-   - the edit rate
-   - the user's `[[notes]]`
-   - which untouched paragraphs come before and after the last edit
-5. **Add the other feedback:** anything the user said in the chat, plus every `[[note]]`. A note is an instruction for that spot.
+**Tools:** `python3 tools/script_tools.py <command>` (use `python` on Windows). If Python isn't available, compare the files by reading them.
 
-## Step 2: Understand each change
-For every changed paragraph, note:
-- **What changed:** one short line.
-- **Category:** vocabulary/dialect · register/tone · rhythm/sentence length · cut/redundancy · added detail · structure/order · hook · transition/re-hook · humor · clarity · facts/accuracy · ending · personal voice.
-- **Inferred reason.**
+## Step 1: Collect the feedback
+1. **Video folder.** Use the one the user names. Otherwise use the most recently modified folder in `videos/`.
+2. **Gather every form of feedback the user gave:**
+   - **Pasted text:** if they pasted an edited script or passage into the chat, write it into `script.md` first, replacing the matching part.
+   - **Chat comments:** "too formal", "chapter 2 drags", "use hook B", "I like the ending". Each one is an instruction *and* a preference.
+   - **File edits:** changes they made to `script.md` directly.
+   - **`[[Notes]]`** in the script: instructions for that spot.
+3. **Run the diff**, if the file changed:
+   1. Find the latest AI snapshot, the highest N in `versions/vN-ai.md`.
+   2. Copy `script.md` to `versions/vN-user.md`, using the same N. If that file exists, use `vN-user-2.md`, and so on.
+   3. Run `python3 tools/script_tools.py diff videos/<folder>/versions/vN-ai.md videos/<folder>/script.md`.
+   4. It shows each changed paragraph with word-level changes (`[-removed-]` `{+added+}`), the edit rate, the `[[notes]]`, and which untouched paragraphs come before and after the last edit.
+
+## Step 2: Understand it
+For every change or comment, note:
+- **Category:** vocabulary/dialect · register/tone · rhythm/sentence length · cut/redundancy · added detail · structure/order · hook · transition/re-hook · humor · clarity · facts/accuracy · ending · story mode · personal voice.
+- **Inferred reason**, and your confidence in it (high or low).
 - **Pattern or one-off:**
   - A pattern applies elsewhere, in this script or in future ones.
   - A fact fix or a topic-specific change is a one-off.
-- **Confidence in your reading:** high or low.
 
 Then look *across* the changes for patterns. For example:
 - "Every time I wrote X, they wrote Y."
 - "They cut every rhetorical question."
 - "They split every sentence over ~15 words."
-- "They removed my moralizing last lines."
 
-Then check each pattern against `brain/playbook.md`. Does it **confirm** a rule (evidence for) or **contradict** one (evidence against)?
+Then check each pattern against `brain/playbook.md`. Does it confirm a rule (evidence for) or contradict one (evidence against)?
 
-## Step 3: Ask only what you can't infer
-Send ONE message containing:
-1. **A short summary** of what they changed, grouped by pattern, not line by line.
-2. **Numbered questions**, only for low-confidence reasons, answerable in a word. For example:
-   "3. You removed «…». Was it (a) too formal, (b) not accurate, (c) too long, (d) something else?"
-3. **The scope.** For example:
-   "You edited ¶1–¶9 and left ¶10–¶31 untouched. I'll treat ¶10–¶31 as not reviewed yet and adapt them, and keep ¶4 and ¶6 exactly as you left them. Correct?"
-   - Use the diff's before/after lists.
-   - Default: untouched paragraphs before the last edit are approved; those after it are not reviewed yet.
+**When a reason is ambiguous**, pick the most likely reading and act on it. Don't ask now.
 
-If every reading is high-confidence and the scope is obvious, skip the questions. Say what you assumed and continue.
+## Step 3: Apply and adapt
+**Scope.** Rewrite the parts that aren't reviewed yet:
+- Paragraphs the user edited, and untouched paragraphs *before* their last edit, count as approved. Leave them exactly as they are.
+- Untouched paragraphs *after* their last edit count as not reviewed. Adapt those.
+- A chat comment about a specific part ("chapter 2 drags") applies to that part, even if it was approved before.
+- A general comment ("too formal") applies to every paragraph that isn't approved.
+- If continuity forces a change in an approved paragraph (for example, a fact they removed is referenced later), make the smallest change possible and mention it.
 
-## Step 4: Adapt the rest
-Rewrite the not-yet-reviewed paragraphs, applying every pattern and `[[note]]`.
-
-**Leave these alone:**
-- Never change paragraphs the user edited or approved.
-- If continuity forces a change (for example, a fact they removed is referenced later), make the smallest change possible and point it out.
-
-**Apply patterns in proportion.** If they shortened long sentences in the intro, shorten the long sentences everywhere. Don't rewrite good sentences just to look busy.
-
-**Structural changes.** If they moved or cut a chapter:
-- Fix the later references, loops and payoffs.
-- Update the loop tracker in `outline.md`.
-
-**Markers:**
-- Remove each `[[note]]` once it's handled.
-- Keep the facts, and keep `[تحقق]` markers unless the user resolved them.
+**How to adapt:**
+- Apply every pattern, comment and `[[note]]`, in proportion. Don't rewrite good sentences just to look busy.
+- **"Use hook B":** swap in that hook from `outline.md` and smooth the transition after it.
+- **Structural changes:** fix later references, loops and payoffs, and update the loop tracker in `outline.md`.
+- **Markers:** remove each `[[note]]` once it's handled. Keep facts, and keep `[تحقق]` markers unless resolved.
 
 **Lint.** Run `python3 tools/script_tools.py lint videos/<folder>/script.md` and fix every real hit.
 
+## Step 4: Learn (auto-applied, undoable)
+Following the policy in `brain/playbook.md` (*How learning gets applied*), apply directly:
+- **Lexicon** (`brain/lexicon.md`):
+  - **Word swaps:** add to the right *Avoid* table as `avoid | use instead | note | videos/<folder> round N`.
+  - **Expressions they introduced:** add to *Your expressions*.
+  - **MSA or foreign terms they kept:** add to *Accepted terms*.
+- **Playbook** (`brain/playbook.md`):
+  - **New rules from patterns:** status `hypothesis`, concrete and testable, in the playbook format, with the next free ID. If they stated it as a rule ("never…", "always…"), use `user-rule`.
+  - **Existing rules:** add evidence lines for or against, then promote or demote using the thresholds.
+- **Channel** (`brain/channel.md` → *Learned*): channel-wide preferences such as how they address the viewer, persona, tone, length or story mode. Add each with its source.
+- **Swipe file** (`brain/swipe-file.md`): the user's own lines that are great examples of their voice.
+
+**Never:**
+- make a rule from a one-off
+- turn a fact correction into a style rule
+- edit or delete a `user-rule` without asking
+
+If `channel.md` says *Auto-learn: no*, propose these changes as a numbered list instead, and apply only what's approved.
+
 ## Step 5: Save and report
-1. **Save.** Write the result to `script.md`, then copy it to `versions/v(N+1)-ai.md`.
+1. **Save.** Write the result to `script.md` and copy it to `versions/v(N+1)-ai.md`.
 2. **Log it.** Append a round to `edits-log.md` in the video folder. If the log doesn't exist, create it from `.agents/skills/adapt-edits/resources/edits-log-template.md`. Record:
    - the edit rate
    - the patterns found
-   - the user's answers
+   - the assumptions made
    - what you adapted
+   - the numbered *Learned* list, exactly as shown to the user, so that "undo N" can find it
 3. **Update `brief.md`:** set `status: editing`.
-4. **Tell the user** what you changed in the rest, grouped by which of their patterns each change follows. Keep it short, and flag anything you weren't sure about.
-
-## Step 6: Propose what to learn
-Propose everything as **one numbered list**, which the user can approve with "ok", "ok except 2", and so on.
-
-**Lexicon** (`brain/lexicon.md`):
-- **Word swaps:** add each to the right *Avoid* table as `avoid | use instead | note | videos/<folder> round N`.
-- **Expressions they introduced:** add to *Your expressions*.
-- **MSA or foreign terms they kept:** add to *Accepted terms*.
-
-**Playbook** (`brain/playbook.md`):
-- **New rules:**
-  - status `hypothesis`
-  - or `user-rule` if they stated it as a rule ("never…", "always…")
-  - each one concrete and testable, written in the playbook's format, with the next free ID
-- **Existing rules:** add evidence lines for or against, then promote or demote using the thresholds at the top of the playbook.
-
-**Swipe file** (`brain/swipe-file.md`): the user's own lines that are great examples of their voice (hooks, re-hooks, explanations, endings).
-
-**Never:**
-- propose a rule from a one-off
-- turn a fact correction into a style rule
-
-Apply only what was approved. Then offer to commit:
-`git add -A && git commit -m "learn: <the lesson in a few words>"`
+4. **Commit locally.** If auto-commit is on: `git add -A && git commit -m "learn: <the main lesson in a few words>"`.
+5. **Report.** Keep it short:
+   - **What I changed in the rest:** grouped by which of their patterns each change follows.
+   - **Assumptions:** "I read your cut in ¶5 as 'too formal'. If it was for another reason, tell me." Only include these when it matters.
+   - **Learned:** a numbered list, one line each, e.g. «1. لماذا → علاش (lexicon)» or «2. R-004 (hypothesis): cut rhetorical questions the next sentence answers».
+   - "Say 'undo 2' to drop any of these."
 
 ## When the user says the script is final, or ready to record
-1. **Learn from the last edits.** Run Steps 1–3 and Step 6 on their latest changes. Skip Step 4: there's nothing left to adapt.
+1. **Learn from the last edits.** Run Steps 1, 2 and 4 on their latest changes. Skip Step 3: there's nothing left to adapt.
 2. **Freeze it.** Copy `script.md` to `final.md`. Never edit `final.md` after this.
 3. **Measure the whole edit.** Run `python3 tools/script_tools.py diff videos/<folder>/versions/v1-ai.md videos/<folder>/final.md`.
-   - Record its edit rate as `v1_edit_rate` in `brief.md`, and set `status: final`.
-   - Add the video's row to `brain/scoreboard.md`: date, folder, topic, words, v1 edit rate. The metrics come later.
-   - This number falling over time is the proof that the system is learning. Tell the user how it compares to previous videos.
-4. **Remind them** to run `/log-results` after publishing, once there are ~7 days of data, and again at 28 days.
+   - Record the edit rate as `v1_edit_rate` in `brief.md`, and set `status: final`.
+   - Add the video's row to `brain/scoreboard.md`: date, folder, topic, story mode, words, v1 edit rate.
+   - Tell the user how it compares to previous videos. This number falling is the proof that the system is learning.
+4. **Commit locally.**
+5. **Tell them** that after publishing they can send the YouTube Studio numbers, or a screenshot of the retention graph, any time. ~7 days and 28 days after publishing are the most useful points.

@@ -15,8 +15,37 @@ This is the starting craft for every script. It is general retention practice, n
 - **Every ~30 seconds** the viewer silently asks *"why should I keep watching?"* Every paragraph must answer a question the viewer has, raise a new one, or do both.
 - **The promise:** the title and thumbnail made a promise. The script keeps it, and it keeps it *late*. The full payoff comes near the end, with enough small payoffs along the way that the viewer trusts it is coming.
 
-## 2. Structure of a long-form essay, explainer or documentary
-Default shape. Adapt it to the topic.
+## 2. Story mode and structure
+
+### Choose the story mode from the material
+Read the research first, then pick the mode that the material itself suggests. Don't pick from habit.
+- Choose one **primary mode**. You can borrow one element from another mode.
+- Record the mode and the reason in `brief.md`. `/log-results` and `/consolidate` use that record to learn which modes work for which topics on this channel.
+- If the playbook has rules scoped to a mode, those rules win.
+
+| Mode | Pick it when the research has… | Spine | Natural hooks |
+|---|---|---|---|
+| **Investigation / mystery** | an unexplained outcome, contradictions, hidden causes, "why did X happen?" | the puzzle → clue by clue → a false lead → the reveal | paradox, the ending first |
+| **Narrative documentary** | a clear protagonist (a person, a city, a company), events in time, turning points | a moment in the middle of the action → backstory → rising stakes → the turning point → aftermath → what it means | in medias res |
+| **Explainer** | a system or mechanism (economy, science, technology, law) that touches daily life | the viewer's stake → a simple model → layer after layer of complication → "so what does this mean for you" | the viewer's stake, the shocking specific |
+| **Essay / argument** | a debatable question, a strong angle, "is X really…?" | the common belief → the challenge → the evidence → the best counter-argument, answered honestly → the verdict | "everyone believes X, and it's wrong" |
+| **Rise and fall / transformation** | something that grew and then collapsed, or a striking before and after | the peak or the collapse first → the origins → the rise → the cracks → the fall → the lesson | the ending first |
+| **Comparison** | two countries, cities, eras or approaches with a surprising gap | the gap → why it exists → both stories intercut → the verdict | paradox, the shocking specific |
+
+### Length follows the material
+- The target length is set by how much strong material the research holds, not by a quota.
+- Default range: 10–20 minutes.
+- Cutting a weak chapter is better than padding a strong video.
+- If the research only supports 8 minutes, say so and write 8 minutes.
+- `channel.md` can set a fixed target. If it does, follow it.
+
+### Tone follows the topic
+- **Tragedy, injustice, religion:** grave and respectful. Almost no humor.
+- **Curiosities, everyday life, business:** lighter, with room for wit.
+- **Within one video:** the tone can shift with the story, but not whiplash from one paragraph to the next.
+
+### Default shape
+Adapt it to the mode.
 
 | Part | Where | What it does |
 |---|---|---|
@@ -132,6 +161,7 @@ Default shape. Adapt it to the topic.
 - **No visual cues for now.** Visuals are a later stage. No stage directions, no emojis.
 
 ## 10. Self-check before delivering a draft
+- [ ] The story mode, length and tone come from the material, and the reasons are recorded in `brief.md`.
 - [ ] The first sentence is a hook. There is no greeting or topic announcement before it.
 - [ ] The title/thumbnail promise is confirmed within ~15 seconds.
 - [ ] The central question is clear by ~1:00 and answered explicitly near the end.

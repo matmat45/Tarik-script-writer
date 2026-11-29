@@ -39,3 +39,7 @@
 
 ## Next time
 -
+
+## Learned
+_("undo N" refers to these numbers)_
+1.
